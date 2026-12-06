@@ -648,5 +648,19 @@
   });
 })();
 </script>
+  <style>
+/* logo size = index page (112px) */
+.site-header .nav-inner{min-height:130px}
+.site-header .brand img{width:112px;height:112px;border-radius:10px}
+
+@media(min-width:961px) and (max-width:1180px){
+  .site-header .nav-inner{min-height:110px}
+  .site-header .brand img{width:88px;height:88px}
+}
+@media(max-width:960px){
+  .site-header .nav-inner{min-height:84px}
+  .site-header .brand img{width:64px;height:64px}
+}
+</style>
 </body>
 </html>
