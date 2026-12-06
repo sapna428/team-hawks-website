@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Team Hawks Cold Email: separate sending domains, warmed inboxes, full authentication, targeted lists and reply handling built to actually land.">
+  <title>Cold Email | Team Hawks</title>
+  <link rel="icon" type="image/jpeg" href="./team-hawks-site/logo.jpg">
+  <link rel="apple-touch-icon" href="./team-hawks-site/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #f5a623;
+      --gold2: #e8b04a;
+      --white: #f5f5f4;
+      --muted: #a6abb3;
+      --card: linear-gradient(150deg, #2b2d31, #1f2124);
+      --line: #3b3e44;
+    }
+
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; background: #000; scroll-padding-top: 100px }
+    body {
+      margin: 0; background: #000; color: var(--white);
+      font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none }
+    .wrap { width: calc(100% - 48px); max-width: 1160px; margin: auto }
+
+    .gold-text {
+      background: linear-gradient(100deg, #ffe29a, #f5a623 55%, #b97e1e);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold); font-size: 12px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 26px; height: 1px; background: var(--gold) }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 24px; border-radius: 6px;
+      background: var(--gold); color: #111; font-size: 14px; font-weight: 700;
+      border: 1px solid var(--gold); transition: .25s; white-space: nowrap;
+    }
+    .btn:hover { background: #ffc15b; transform: translateY(-2px) }
+    .btn-outline { background: transparent; color: #fff; border-color: #3a3d42 }
+    .btn-outline:hover { background: transparent; border-color: var(--gold); color: var(--gold) }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(0, 0, 0, .94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+    .nav-inner { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px }
+    .nav-inner.wrap { max-width: 1320px }
+    .brand { display: flex; align-items: center; gap: 13px }
+    .brand img { width: 76px; height: 76px; object-fit: contain }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.2 }
+    .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -.6px; white-space: nowrap }
+    .brand-name span { color: var(--gold) }
+    .brand-tag { margin-top: 5px; color: #999da4; font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; white-space: nowrap }
+
+    .nav-links { display: flex; align-items: center; gap: 20px }
+    .nav-links > a { white-space: nowrap }
+    .nav-links > a:not(.btn) { position: relative; color: #b9bdc4; font-size: 14px; font-weight: 600; transition: color .2s }
+    .nav-links > a:not(.btn):hover, .nav-links > a.active { color: #fff }
+    .nav-links > a.active:after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; background: var(--gold);
+    }
+    .nav-links .btn { min-height: 44px; padding: 0 18px }
+    .menu-toggle {
+      display: none; width: 46px; height: 46px; border: 1px solid var(--line);
+      border-radius: 7px; background: #08090a; color: #fff; font-size: 25px; cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .lg-hero {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 100px 0 70px;
+      background: radial-gradient(ellipse at 50% 0, rgba(245, 166, 35, .16), transparent 62%), #000;
+    }
+    .lg-hero:before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(245, 166, 35, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 166, 35, .06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+      mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+    }
+    .lg-hero .wrap { position: relative; z-index: 1 }
+    .lg-hero h1 {
+      margin: 18px auto 20px; max-width: 900px;
+      font-size: clamp(36px, 5.6vw, 66px); line-height: 1.06; font-weight: 800; letter-spacing: -2.6px;
+    }
+    .lg-hero p { max-width: 720px; margin: 0 auto; color: #b8bdc5; font-size: 16px; line-height: 1.85 }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px }
+
+    /* ===== TICKER ===== */
+    .ticker {
+      overflow: hidden; border-top: 1px solid rgba(255, 255, 255, .08);
+      border-bottom: 1px solid rgba(255, 255, 255, .08); background: #050505; padding: 18px 0;
+    }
+    .ticker-track { display: flex; width: max-content; animation: tick 34s linear infinite }
+    .ticker:hover .ticker-track { animation-play-state: paused }
+    .ticker-track span {
+      display: inline-flex; align-items: center; gap: 22px; padding-right: 22px;
+      color: #c9ccd2; font-size: 13px; font-weight: 600; letter-spacing: 1.6px;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .ticker-track span:after { content: "✦"; color: var(--gold); font-size: 12px }
+    @keyframes tick { to { transform: translateX(-50%) } }
+
+    /* ===== SECTIONS ===== */
+    .section { padding: 95px 0 }
+    .section-head { max-width: 680px; margin-bottom: 48px }
+    .section-head h2 {
+      margin: 14px 0 14px; font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.1; font-weight: 800; letter-spacing: -1.8px;
+    }
+    .section-head p { margin: 0; color: #b8bdc5; font-size: 15px; line-height: 1.85 }
+
+    /* six layers */
+    .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px }
+    .layer {
+      position: relative; overflow: hidden; padding: 30px 28px 32px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .layer:hover { transform: translateY(-6px); border-color: rgba(245, 166, 35, .6); box-shadow: 0 18px 50px rgba(245, 166, 35, .12) }
+    .layer .num { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 800; letter-spacing: 3px; color: var(--gold) }
+    .layer h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -.3px }
+    .layer p { margin: 0; color: #c4c8ce; font-size: 14.5px; line-height: 1.75 }
+
+    /* steps */
+    .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px }
+    .steps:before {
+      content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .55;
+    }
+    .step {
+      position: relative; padding: 70px 28px 30px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+      transition: transform .3s, border-color .3s;
+    }
+    .step:hover { transform: translateY(-5px); border-color: rgba(245, 166, 35, .55) }
+    .step .dot {
+      position: absolute; top: 0; left: 28px; transform: translateY(-50%);
+      min-width: 92px; height: 44px; padding: 0 16px; display: grid; place-items: center;
+      border-radius: 999px; background: #000; border: 1px solid var(--gold);
+      color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 1px;
+      box-shadow: 0 0 22px rgba(245, 166, 35, .35);
+    }
+    .step h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700 }
+    .step p { margin: 0; color: #c4c8ce; font-size: 14.5px; line-height: 1.75 }
+
+    /* LinkedIn inbound */
+    .li-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center }
+    .li-grid h2 { margin: 14px 0 14px; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -1.8px }
+    .li-grid > div > p { margin: 0; color: #b8bdc5; font-size: 15px; line-height: 1.85; max-width: 560px }
+    .li-list { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; gap: 14px }
+    .li-list li { display: flex; gap: 14px; align-items: flex-start; color: #c4c8ce; font-size: 15px; line-height: 1.7 }
+    .li-list b { color: #fff; font-weight: 700 }
+    .li-list i {
+      flex: 0 0 26px; height: 26px; margin-top: 2px; display: grid; place-items: center;
+      border-radius: 50%; border: 1px solid var(--gold); color: var(--gold);
+      font-style: normal; font-size: 13px; font-weight: 800; background: rgba(245, 166, 35, .08);
+    }
+    .li-visual {
+      position: relative; min-height: 400px; padding: 30px 24px; border-radius: 22px;
+      border: 1px solid rgba(245, 166, 35, .3);
+      background: radial-gradient(ellipse at 50% 0, rgba(245, 166, 35, .18), transparent 65%), linear-gradient(150deg, #1d1f22, #0b0c0e);
+      display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: hidden;
+    }
+    .li-card {
+      display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .06); backdrop-filter: blur(10px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .45); animation: liFloat 6s ease-in-out infinite;
+    }
+    .li-card:nth-child(2) { margin-left: 34px; animation-delay: -2s }
+    .li-card:nth-child(3) { margin-left: 12px; animation-delay: -4s }
+    .li-card:nth-child(4) { margin-left: 46px; animation-delay: -1s }
+    .li-ic {
+      flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+      background: linear-gradient(145deg, #ffe29a, #f5a623 60%, #b97e1e); color: #111; font-weight: 800; font-size: 15px;
+    }
+    .li-card strong { display: block; font-size: 14.5px; color: #fff }
+    .li-card span { display: block; font-size: 12.5px; color: #a9aeb5 }
+    @keyframes liFloat { 50% { transform: translateY(-9px) } }
+
+    /* final CTA */
+    .cta { padding: 20px 0 110px }
+    .cta-box {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 76px 28px; border: 1px solid rgba(245, 166, 35, .35); border-radius: 22px;
+      background: radial-gradient(ellipse at 50% 0, rgba(245, 166, 35, .2), transparent 65%), linear-gradient(150deg, #1d1f22, #0d0e10);
+    }
+    .cta-box h2 { margin: 0 auto 16px; max-width: 760px; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -1.6px }
+    .cta-box p { max-width: 620px; margin: 0 auto 30px; color: #c4c8ce; font-size: 15.5px; line-height: 1.85 }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: #0c0d0f; border-top: 1px solid rgba(255, 255, 255, .08); padding: 64px 0 0 }
+    .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 44px; padding-bottom: 46px }
+    .footer-logo { width: 84px; height: 84px; object-fit: contain }
+    .footer-description { margin: 18px 0 0; max-width: 360px; color: #a9aeb5; font-size: 15px; line-height: 1.8 }
+    .footer-col h4 { margin: 0 0 18px; font-size: 16px; font-weight: 700; color: #fff }
+    .footer-col a, .footer-col p { display: block; margin: 0 0 11px; color: #a9aeb5; font-size: 15px }
+    .footer-col p a { display: inline }
+    .footer-col a:hover { color: var(--gold) }
+    .footer-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .08); color: #8b9097; font-size: 13.5px;
+    }
+    .footer-bottom a:hover { color: var(--gold) }
+
+    /* WhatsApp float */
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 900; width: 56px; height: 56px;
+      display: grid; place-items: center; border-radius: 50%; background: #25d366; color: #fff;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .5); transition: transform .25s;
+    }
+    .wa-float:hover { transform: scale(1.08) }
+    .wa-float svg { width: 28px; height: 28px }
+
+    /* scroll reveal */
+    .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease }
+    .rv.in { opacity: 1; transform: none }
+
+    /* ===== RESPONSIVE ===== */
+    .nav-overlay { position: fixed; inset: 0; z-index: 1090; background: rgba(0, 0, 0, .65); opacity: 0; pointer-events: none; transition: opacity .3s }
+    .nav-overlay.show { opacity: 1; pointer-events: auto }
+    html.nav-lock { overflow: hidden }
+
+    @media (min-width: 961px) and (max-width: 1300px) {
+      .nav-links { gap: 14px }
+      .nav-links > a:not(.btn) { font-size: 13px }
+      .nav-links .btn { padding: 0 14px; font-size: 13px }
+      .brand-tag { display: none }
+      .brand img { width: 62px; height: 62px }
+      .brand-name { font-size: 20px }
+    }
+    @media (max-width: 960px) {
+      .menu-toggle { display: block; position: relative; z-index: 1110 }
+      .nav-links {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 1100; width: min(320px, 82vw);
+        flex-direction: column; align-items: flex-start; gap: 6px; padding: 100px 28px 28px;
+        background: #0a0b0c; border-left: 1px solid rgba(255, 255, 255, .08);
+        transform: translateX(100%); transition: transform .35s ease;
+      }
+      .nav-links.open { transform: none }
+      .nav-links > a:not(.btn) { width: 100%; padding: 12px 0; font-size: 16px }
+      .nav-links > a.active:after { bottom: 4px; right: auto; width: 34px }
+      .nav-links .btn { margin-top: 14px; width: 100% }
+      .layers { grid-template-columns: repeat(2, 1fr) }
+      .steps { grid-template-columns: 1fr; gap: 40px }
+      .steps:before { display: none }
+      .li-grid { grid-template-columns: 1fr; gap: 40px }
+      .footer-main { grid-template-columns: 1fr 1fr }
+      .footer-brand-col { grid-column: 1/-1 }
+    }
+    @media (max-width: 600px) {
+      .brand img { width: 60px; height: 60px }
+      .brand-name { font-size: 19px }
+      .brand-tag { display: block; font-size: 9px; letter-spacing: 1.6px }
+      .lg-hero { padding: 70px 0 54px }
+      .section { padding: 70px 0 }
+      .layers { grid-template-columns: 1fr }
+      .li-visual { min-height: 0 }
+      .li-card:nth-child(n) { margin-left: 0 }
+      .footer-main { grid-template-columns: 1fr; gap: 30px }
+      .cta-box { padding: 54px 20px }
+      .hero-actions .btn { width: 100% }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .li-card { animation: none }
+      .rv { opacity: 1; transform: none; transition: none }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html#home" aria-label="Team Hawks home">
+        <img src="./team-hawks-site/logo.jpg" alt="Team Hawks Logo">
+        <span class="brand-copy">
+          <span class="brand-name">Team <span>Hawks</span></span>
+          <span class="brand-tag">OUTSOURCING EXCELLENCE</span>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"
+        aria-controls="mainNav">☰</button>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#services">Services</a>
+        <a class="active" href="cold-email.html" id="navCold">Cold Email</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#why">Why Team Hawks</a>
+        <a href="careers.html">Career</a>
+        <a class="btn" href="https://wa.me/923456115222" target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="lg-hero">
+      <div class="wrap">
+        <div class="eyebrow">Cold Email</div>
+        <h1>Cold Email Built to <span class="gold-text">Actually Land.</span></h1>
+        <p>Most cold email fails for one reason: it never reaches the inbox. We build the whole delivery layer for you:
+          separate sending domains, warmed inboxes and full authentication, so your message lands where people read it
+          and sounds like it was written by a real person.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/923456115222" target="_blank" rel="noopener noreferrer">Book a Free Call →</a>
+          <a class="btn btn-outline" href="#layers">See How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Separate Domains</span><span>Warmed Inboxes</span><span>SPF / DKIM / DMARC</span>
+        <span>Targeted Lead Lists</span><span>Personal Messaging</span><span>Reply Handling</span>
+        <span>Appointment Setting</span><span>Weekly Reporting</span>
+        <span>Separate Domains</span><span>Warmed Inboxes</span><span>SPF / DKIM / DMARC</span>
+        <span>Targeted Lead Lists</span><span>Personal Messaging</span><span>Reply Handling</span>
+        <span>Appointment Setting</span><span>Weekly Reporting</span>
+      </div>
+    </div>
+
+    <!-- SIX LAYERS -->
+    <section class="section" id="layers">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">The infrastructure</div>
+          <h2>Six layers between you and the inbox.</h2>
+          <p>Good delivery is not a setting, it is a system. Here is every piece our team builds and runs on your behalf.</p>
+        </div>
+
+        <div class="layers">
+          <article class="layer rv">
+            <span class="num">01</span>
+            <h3>Separate Sending Domains</h3>
+            <p>Outreach is sent from dedicated domains, kept apart from your main brand domain, so your root domain and reputation stay protected.</p>
+          </article>
+          <article class="layer rv">
+            <span class="num">02</span>
+            <h3>Warmed Inboxes</h3>
+            <p>Inboxes are warmed up gradually to build real sending reputation before any prospect is contacted, so volume can grow safely.</p>
+          </article>
+          <article class="layer rv">
+            <span class="num">03</span>
+            <h3>SPF / DKIM / DMARC</h3>
+            <p>Every domain is fully authenticated, so mailbox providers can verify who you are. This is a big part of landing in the inbox, not spam.</p>
+          </article>
+          <article class="layer rv">
+            <span class="num">04</span>
+            <h3>Targeted List Building</h3>
+            <p>We research and verify prospects who match your ideal customer, instead of sending to a random bought list.</p>
+          </article>
+          <article class="layer rv">
+            <span class="num">05</span>
+            <h3>Personal Messaging</h3>
+            <p>Every message is written for the person receiving it. No generic templates that get deleted in two seconds.</p>
+          </article>
+          <article class="layer rv">
+            <span class="num">06</span>
+            <h3>Reply Handling</h3>
+            <p>Our team reads every reply, sorts the interested from the not now, and passes qualified leads straight to your calendar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" style="padding-top:20px">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">How it works</div>
+          <h2>From setup to live sends.</h2>
+          <p>No shortcuts on warm-up. That patience is why campaigns keep landing while others burn out.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step rv">
+            <span class="dot">STEP 1</span>
+            <h3>Domain &amp; Inbox Setup</h3>
+            <p>We set up your sending domains and inboxes, add SPF, DKIM and DMARC, and lock down the technical foundation.</p>
+          </article>
+          <article class="step rv">
+            <span class="dot">STEP 2</span>
+            <h3>Warm-Up Period</h3>
+            <p>Inboxes are warmed gradually to build reputation. Meanwhile we build your target list and write your email sequences for your approval.</p>
+          </article>
+          <article class="step rv">
+            <span class="dot">STEP 3</span>
+            <h3>Live Sends Begin</h3>
+            <p>Campaigns go live, replies are handled, and qualified meetings start landing on your calendar. You review the wins, we run the engine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKEDIN INBOUND -->
+    <section class="section" id="linkedin">
+      <div class="wrap li-grid">
+        <div class="rv">
+          <div class="eyebrow">LinkedIn Inbound</div>
+          <h2>Let the right buyers <span class="gold-text">come to you.</span></h2>
+          <p>Cold email goes out and finds people. LinkedIn Inbound makes them find you. We turn your LinkedIn presence
+            into a steady source of warm conversations, so prospects arrive already interested.</p>
+
+          <ul class="li-list">
+            <li><i>✓</i><span><b>Profile that converts.</b> A clear headline, banner and about section that explain who you help and why it matters.</span></li>
+            <li><i>✓</i><span><b>Consistent content.</b> Helpful posts written around your buyers' real problems, planned and published for you.</span></li>
+            <li><i>✓</i><span><b>Smart engagement.</b> We reply to comments, connect with the right people and keep your name in front of your market.</span></li>
+            <li><i>✓</i><span><b>Conversations to calls.</b> Every message and inquiry is answered fast, qualified, and passed to your calendar.</span></li>
+          </ul>
+
+          <a class="btn" href="https://wa.me/923456115222" target="_blank" rel="noopener noreferrer">Grow My LinkedIn Pipeline →</a>
+        </div>
+
+        <div class="li-visual rv" aria-hidden="true">
+          <div class="li-card"><div class="li-ic">in</div><div><strong>Profile views rising</strong><span>The right decision makers are finding you</span></div></div>
+          <div class="li-card"><div class="li-ic">✎</div><div><strong>Post getting engagement</strong><span>Comments from your ideal customers</span></div></div>
+          <div class="li-card"><div class="li-ic">✉</div><div><strong>New inbound message</strong><span>"Saw your post, can we talk?"</span></div></div>
+          <div class="li-card"><div class="li-ic">✓</div><div><strong>Call booked</strong><span>Qualified lead added to your calendar</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box rv">
+          <h2>Ready to stop relying on <span class="gold-text">referrals?</span></h2>
+          <p>Tell us about your business and who you want to reach. We will show you how Team Hawks can build you a pipeline system that works every week.</p>
+          <a class="btn" href="https://wa.me/923456115222" target="_blank" rel="noopener noreferrer">Talk to Our Team →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <a class="brand" href="index.html#home">
+            <img src="./team-hawks-site/logo.jpg" alt="Team Hawks Logo" class="footer-logo">
+            <span class="brand-copy">
+              <span class="brand-name">Team <span>Hawks</span></span>
+              <span class="brand-tag">OUTSOURCING EXCELLENCE</span>
+            </span>
+          </a>
+          <p class="footer-description">A dedicated outsourcing partner helping businesses build stronger teams, improve operations, and support sustainable growth.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html#home">Home</a>
+          <a href="index.html#why">Why Team Hawks</a>
+          <a href="index.html#services">Our Services</a>
+          <a href="cold-email.html">Cold Email</a>
+          <a href="cold-email.html#linkedin">LinkedIn Inbound</a>
+          <a href="index.html#how-we-work">How We Work</a>
+          <a href="index.html#about">Client Experiences</a>
+          <a href="careers.html#apply">Careers</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p>Pakistan: <a href="tel:+923456115222">+92 345 6115222</a></p>
+          <p>London: <a href="tel:+447599681179">+44 7599 681179</a></p>
+          <p>Email: <a href="mailto:support@team-hawks.com">support@team-hawks.com</a></p>
+          <a href="https://wa.me/923456115222" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Team Hawks. All rights reserved.</span>
+        <a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/923456115222" target="_blank" rel="noopener noreferrer"
+    aria-label="Contact Team Hawks on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .4 5.2.4 11.7c0 2.1.6 4.1 1.6 5.8L.3 24l6.7-1.7a11.7 11.7 0 0 0 5.1 1.2h.1c6.4 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3ZM12.2 21.4h-.1c-1.6 0-3.2-.4-4.6-1.2l-.3-.2-4 1 1.1-3.9-.2-.4a9.7 9.7 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-10 9.8Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.8 5.2.8.4 1.5.6 2 .7.8.3 1.5.2 2.1.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z" />
+    </svg>
+  </a>
+
+  <script>
+    /* Mobile menu */
+    (function () {
+      var btn = document.getElementById('menuToggle'),
+        nav = document.getElementById('mainNav'),
+        root = document.documentElement,
+        mq = window.matchMedia('(max-width: 960px)');
+
+      var overlay = document.createElement('div');
+      overlay.className = 'nav-overlay';
+      document.body.appendChild(overlay);
+
+      function setOpen(o) {
+        nav.classList.toggle('open', o);
+        overlay.classList.toggle('show', o && mq.matches);
+        root.classList.toggle('nav-lock', o && mq.matches);
+        btn.setAttribute('aria-expanded', String(o));
+        btn.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation');
+        btn.textContent = o ? '×' : '☰';
+      }
+
+      btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setOpen(false); });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      mq.addEventListener('change', function () { setOpen(false); });
+    })();
+
+    /* Highlight Cold Email / LinkedIn Inbound while scrolling */
+    (function () {
+      var sec = document.getElementById('linkedin'),
+        a = document.getElementById('navCold'),
+        b = document.getElementById('navLinkedin');
+      if (!sec || !a || !b) return;
+      function check() {
+        var on = sec.getBoundingClientRect().top < window.innerHeight * 0.4;
+        a.classList.toggle('active', !on);
+        b.classList.toggle('active', on);
+      }
+      window.addEventListener('scroll', check, { passive: true });
+      check();
+    })();
+
+    /* Scroll reveal */
+    (function () {
+      var items = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function (el, i) {
+        el.style.transitionDelay = (i % 3) * 90 + 'ms';
+        io.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
